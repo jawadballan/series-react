@@ -1,6 +1,6 @@
 function Header({ platform, count }) {
     return (
-        <header class="header">
+        <header className="header">
             <h1 className="header__logo">{platform}</h1>
 
             <p className="header__count">
