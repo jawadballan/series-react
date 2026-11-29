@@ -1,16 +1,22 @@
-# React + Vite
+# README
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## איך מריצים את הפרויקט?
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## שאלות ותשובות
 
-## React Compiler
+### 1. בתקלה #3 למה המסך לא השתנה, ומה useState עושה אחרת?
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+הבעיה הייתה שהשתמשנו במשתנה רגיל כדי לשמור את מספר ההצבעות. למרות שהערך שלו השתנה, React לא זיהה שצריך לעדכן את התצוגה. בעזרת `useState` React שומרת את הערך גם אחרי רינדור ומעדכנת את המסך בכל פעם שמשנים אותו.
 
-## Expanding the Oxlint configuration
+### 2. איזה key בחרתם ב־SeriesList, ולמה לא כדאי להשתמש ב־index?
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+השתמשתי ב־`item.id` כי לכל סדרה יש מזהה משלה והוא לא משתנה גם אם משנים את הסדר ברשימה. אם היינו משתמשים ב־`index`, המספר של הסדרה במערך היה יכול להשתנות אחרי מיון או סינון. במצב כזה React עלולה להתבלבל בין הסדרות ולעדכן רכיב לא נכון.
+
+### 3. בחלק C3 – למה מיינתם עותק, ומה היה קורה למערך series אם הייתם ממיינים אותו עצמו?
+
+יצרתי עותק של המערך לפני המיון כדי לשמור על המידע המקורי בלי לשנות אותו. הפונקציה `sort()` משנה את המערך שעליו מפעילים אותה, ולכן אם הייתי ממיין ישירות את `series`, הסדר המקורי של הסדרות היה משתנה. בעזרת `[...filteredSeries]` אפשר למיין בלי להשפיע על המערך המקורי.
